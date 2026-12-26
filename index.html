@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MausamSanket — turn an IMD weather warning into a household action plan</title>
+<meta name="description" content="Paste an India Meteorological Department weather warning and get a plain-language explanation in English, Kannada and Marathi, a household preparedness checklist, and verified emergency numbers.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<h1>MausamSanket <span class="demo-tag">demo mode</span></h1>
+<p>Paste an IMD weather warning. Get a plain-language meaning in English, Kannada and Marathi, a household action plan, and who to call. Built for families in Hubballi-Dharwad, Karnataka.</p>
+<span class="badge">IMD colour codes explained · works offline · no account needed</span>
+</div></header>
+<main class="wrap">
+
+<section class="card">
+<h2>1 · Paste the warning</h2>
+<p class="muted">Copy the warning text from IMD, a news headline, or a WhatsApp forward. MausamSanket reads it on your device and drafts an action plan.</p>
+<textarea id="warnText" placeholder="e.g. Orange alert: heavy rainfall warning for Dharwad district on 28 June. Thunderstorm with strong winds likely..."></textarea>
+<div class="row">
+<button id="btnPlan">Explain this warning</button>
+<button id="btnClear" class="ghost">Clear</button>
+<button id="btnDemo" class="ghost">Load sample warning</button>
+<span id="selfcheck"></span>
+</div>
+<div id="planOut"></div>
+</section>
+
+<section class="card">
+<h2>2 · What IMD's four colours mean</h2>
+<p class="muted">IMD attaches a colour code to every severe-weather warning. Green means no warning; yellow means watch and stay updated; orange means alert and be prepared to act; red means take action. (<a href="https://mausam.imd.gov.in/event/innovation.php" target="_blank" rel="noopener">IMD, Major Science Innovation</a>; <a href="https://mausam.imd.gov.in/delhiums/mcdata/Aboutus.pdf" target="_blank" rel="noopener">IMD About Us note</a>)</p>
+<table id="levelTable"></table>
+</section>
+
+<section class="card">
+<h2>3 · Common warnings, in plain words</h2>
+<div id="hazardList"></div>
+</section>
+
+<section class="card">
+<h2>4 · Household readiness checklist</h2>
+<p class="muted">Tick items as you finish them. Your progress is saved on this device only.</p>
+<div id="checklists"></div>
+</section>
+
+<section class="card">
+<h2>5 · Who to call</h2>
+<table>
+<tr><th>Service</th><th>Number</th><th>When</th></tr>
+<tr><td>National emergency (police, fire, ambulance)</td><td class="tel">112</td><td>Any emergency, anywhere in India (<a href="https://hubballidharwadcitypolice.karnataka.gov.in/page/Contact+us/en" target="_blank" rel="noopener">Hubballi-Dharwad City Police</a>)</td></tr>
+<tr><td>Ambulance</td><td class="tel">108</td><td>Medical emergency</td></tr>
+<tr><td>District disaster control room (toll-free)</td><td class="tel">1077</td><td>Flood, storm or displacement help at the DC office (<a href="https://www.karnataka.com/govt/emergency-contact-numbers-in-karnataka/" target="_blank" rel="noopener">Karnataka district control rooms</a>)</td></tr>
+<tr><td>Dharwad district disaster management cell</td><td class="tel">0836-2233840</td><td>District-level coordination (<a href="https://www.karnataka.com/govt/emergency-contact-numbers-in-karnataka/" target="_blank" rel="noopener">source</a>)</td></tr>
+</table>
+<div class="notice">During an active severe-weather event, the Deputy Commissioner's office often opens temporary helplines and announces them in local news. Prefer those announcements when they exist; the numbers above are the standing ones.</div>
+</section>
+
+<section class="card">
+<h2>Where it stops</h2>
+<ul>
+<li>MausamSanket is an explainer, not a forecaster. It does not fetch live IMD data; it interprets warning text you paste in.</li>
+<li>The parser is rule-based. Complex bulletins, two districts in one line, or unusual wording can be misread. When it is unsure, it says so and asks you to check the level yourself instead of guessing.</li>
+<li>Emergency numbers are standing numbers verified from the sources linked above. They can change; during a live event, follow announcements from the district administration.</li>
+<li>Nothing here replaces an official IMD or district-administration instruction.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>AI disclosure</h2>
+<p class="muted">As required by the hackathon rules: significant generative AI assistance (Fo, an AI assistant) drafted the plain-language wording, the Kannada and Marathi translations, the HTML/CSS/JS code, and this write-up. The IMD colour-code meanings were taken from IMD's own pages (linked above), the emergency numbers from the linked public sources, and every claim in the explainer traces to a source or is marked as generic guidance. All parsing runs as deterministic rules in your browser; no AI model runs at app use time, and no data leaves your device.</p>
+</section>
+
+<footer>Built for the AI for Humanity hackathon (Devpost). Sources: IMD colour-coded warnings (mausam.imd.gov.in), Hubballi-Dharwad City Police, Karnataka district emergency contacts. Feedback welcome via the project page.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
