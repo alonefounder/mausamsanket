@@ -117,7 +117,7 @@ function renderLevelTable(){
 
 function renderHazards(){
   document.getElementById("hazardList").innerHTML = HAZARDS.map(h=>
-    `<h3>${esc(h.en.split(":")[0])}</h3><p>${esc(h.en.split(":").slice(1).join(":").trim())}</p><p class="muted">${esc(h[LANG]||"")}</p>`
+    `<h3>${esc(h.en.split(":")[0])}</h3><p>${esc(h.en.split(":").slice(1).join(":").trim())}</p>${LANG==="en"?"":`<p class="muted">${esc(h[LANG]||"")}</p>`}`
   ).join("");
 }
 
