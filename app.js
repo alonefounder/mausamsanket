@@ -154,7 +154,8 @@ function showPlan(p){
   const hz = p.hazards.map(h=>`<h3>${esc(h.en.split(":")[0])}</h3><p>${esc(LANG==="en"?h.en.split(":").slice(1).join(":").trim():(h[LANG]||""))}</p>`).join("");
   const dist = p.districts.length? `<p class="muted">Districts read from the text: ${p.districts.map(esc).join(", ")}</p>` : "";
   const dates = p.dates.length? `<p class="muted">Date read from the text: ${p.dates.map(esc).join(", ")}</p>` : "";
-  out.innerHTML = `<div class="lvl ${p.level||"orange"}">${head}</div><div class="notice">${esc(p.note==="no_colour"?"The colour code was not in the text. Confirm it from the original IMD bulletin before acting.":"")}</div>${hz}${dist}${dates}`;
+  const warn = p.note==="no_colour" ? `<div class="notice">The colour code was not in the text. Confirm it from the original IMD bulletin before acting.</div>` : "";
+  out.innerHTML = `<div class="lvl ${p.level||"orange"}">${head}</div>${warn}${hz}${dist}${dates}`;
 }
 
 function runPlan(){
