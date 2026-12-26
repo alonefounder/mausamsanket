@@ -209,6 +209,7 @@ function runSelfChecks(){
 window.addEventListener("DOMContentLoaded", ()=>{
   renderLevelTable(); renderHazards(); renderChecklists();
   document.getElementById("btnPlan").addEventListener("click", runPlan);
+  document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click", ()=>setLang(b.dataset.l)));
   document.getElementById("btnClear").addEventListener("click", ()=>{ document.getElementById("warnText").value=""; document.getElementById("planOut").innerHTML=""; });
   document.getElementById("btnDemo").addEventListener("click", ()=>{ document.body.classList.add("demo"); document.getElementById("warnText").value = DEMO_TEXT; runPlan(); });
   document.addEventListener("change", e=>{
